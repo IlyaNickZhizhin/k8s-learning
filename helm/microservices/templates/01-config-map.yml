@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: application-cm
-  namespace: k8s-learning
+  namespace: {{.Values.namespace}}
 data:
   resources_ms_name: "resources-ms"
   resources_ms_port: "8080"
