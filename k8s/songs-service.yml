@@ -2,21 +2,22 @@ apiVersion: v1
 kind: Service
 metadata:
   name: songs-service
-  namespace: {{.Values.namespace}}
+  namespace: k8s-learning
 spec:
   type: NodePort
   selector:
     app: songs-ms
   ports:
     - port: 8081
+      nodePort: 30001
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: songs-service
-  namespace: {{.Values.namespace}}
+  namespace: k8s-learning
 spec:
-  replicas: {{.Values.songs.replicaCount}}
+  replicas: 2
   selector:
     matchLabels:
       app: songs-ms
@@ -100,16 +101,15 @@ spec:
       volumes:
         - name: songs-storage
           persistentVolumeClaim:
-            claimName: {{.Release.Namespace}}-songs-storage-claim
+            claimName: songs-storage-claim
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{.Release.Namespace}}-songs-storage-claim
-  namespace: {{.Values.namespace}}
+  name: songs-storage-claim
+  namespace: k8s-learning
 spec:
   storageClassName: manual #required by task
-  volumeName: {{.Release.Name}}-songs-pv
   accessModes:
     - ReadWriteOnce
   resources:

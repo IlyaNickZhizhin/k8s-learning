@@ -1,7 +1,0 @@
-namespace: k8s-learning
-
-resources:
-  replicaCount: 2
-
-songs:
-  replicaCount: 2

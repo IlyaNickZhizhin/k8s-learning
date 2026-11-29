@@ -15,4 +15,4 @@ out/
 Thumbs.db
 
 ## app
-/helm/microservices/templates/01-secret.yaml
+/k8s/01-secret.yaml
