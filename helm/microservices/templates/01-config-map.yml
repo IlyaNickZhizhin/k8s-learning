@@ -3,6 +3,8 @@ kind: ConfigMap
 metadata:
   name: application-cm
   namespace: {{.Values.namespace}}
+  labels:
+  {{- include "microservices.labels" . | nindent 4}}
 data:
   resources_ms_name: "resources-ms"
   resources_ms_port: "8080"
