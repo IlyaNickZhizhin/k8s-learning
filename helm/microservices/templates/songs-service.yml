@@ -4,7 +4,7 @@ metadata:
   name: songs-service
   namespace: {{.Values.namespace}}
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: songs-ms
   ports:
